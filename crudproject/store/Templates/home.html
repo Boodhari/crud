@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h2>Welcome {{user.username}} to the Store Management System</h2>
+            <p class="lead">Manage your store efficiently and effectively.</p>
+            <a href="{% url 'logout' %}" class="btn btn-light">Logout</a>
+       <button class=" btn btn-primary-outline">
+        <a href="{% url 'Add' %}" class="text-white">Add</a></button>
+            <table class="table table-bordered text-white">
+           <thead>
+               <tr>
+                   <th scope="col">Item Name</th>
+                   <th scope="col">Description</th>
+                   <th scope="col">Price</th>
+                   <th scope="col">Actions</th>
+               </tr>
+           </thead>
+           <tbody>
+              {% for items in items %}
+               <tr>
+                   <th scope="row">{{ items.Name}}</th>
+                   <td>{{items.description}}</td>
+                   <td>{{items.price}}</td>
+                   <td><a href="{% url 'update' items.id %}" class="text-white">update</a></td>
+                   <td><a href="{% url 'delete' items.id %}" class="text-white">delete</a></td>
+               </tr>
+               {% endfor %}
+           </tbody>
+       </table>
+     
+       
+
+       
+        </div>
+    </div>
+{% endblock %}
